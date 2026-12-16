@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping
 public class ChatController {
 
-	private ChatClient chatClient;
+	private final ChatClient chatClient;
 	
 	public ChatController(ChatClient.Builder builder ) { 
 			this.chatClient = builder.build();
@@ -21,8 +21,8 @@ public class ChatController {
 	public ResponseEntity<String> chat(@RequestParam String q){
 		//we should return response from chatclient prompt 
 		//return ResponseEntity.ok("hello from chat");
-		var resultResponse = chatClient
-							.prompt(q)
+		var resultResponse = chatClient.prompt()
+							.user(q)
 							.call()
 							.content();
 		return ResponseEntity.ok(resultResponse);
